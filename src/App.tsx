@@ -16,6 +16,7 @@ import AboutUsPage from "./pages/AboutUsPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import BlogPage from "./pages/BlogPage";
 import ContactPage from "./pages/ContactPage";
+import PropertyPage from "./pages/PropertyPage";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/" element={<HomePage />} />
           <Route path="/dashboard" element={<Index />} />
           <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/property/:id" element={<PropertyPage />} />
           <Route path="/financial" element={<FinancialPage />} />
           <Route path="/bookings" element={<BookingsPage />} />
           <Route path="/owners" element={<OwnersPage />} />
