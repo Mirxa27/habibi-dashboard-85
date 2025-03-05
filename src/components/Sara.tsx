@@ -6,9 +6,23 @@ import { Card } from "@/components/ui/card";
 import { MessageCircle, X, Send, Calendar, Home, Wallet } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+// Define proper types for message properties
+type ActionButton = {
+  icon: React.ReactNode;
+  text: string;
+  onClick: () => void;
+};
+
+type Message = {
+  text: string;
+  sender: "user" | "sara";
+  options?: string[];
+  actions?: ActionButton[];
+};
+
 const Sara = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<Message[]>([
     { text: "Hi there! I'm Sara, your AI assistant. How can I help you today?", sender: "sara" }
   ]);
   const [input, setInput] = useState("");
@@ -28,7 +42,7 @@ const Sara = () => {
     
     // Process user message and respond
     setTimeout(() => {
-      let response;
+      let response: Message;
       const lowercaseInput = input.toLowerCase();
       
       if (lowercaseInput.includes("book") || lowercaseInput.includes("reservation") || lowercaseInput.includes("stay")) {
@@ -68,7 +82,7 @@ const Sara = () => {
     setMessages([...messages, { text: option, sender: "user" }]);
     
     setTimeout(() => {
-      let response;
+      let response: Message;
       
       if (option === "Show available properties" || option === "Book a stay") {
         response = {
