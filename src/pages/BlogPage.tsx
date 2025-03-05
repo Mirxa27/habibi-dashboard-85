@@ -1,287 +1,201 @@
 
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
+import React from "react";
+import { MainLayout } from "@/layouts/MainLayout";
+import Hero from "@/components/Hero";
+import PageSection from "@/components/PageSection";
 import { Input } from "@/components/ui/input";
-import { Navbar } from "@/components/Navbar";
-import { Search, Clock, User, ArrowRight, Tag, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Search, Calendar, User, Tag } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
-// Blog posts data
+// Mock blog data
 const blogPosts = [
   {
     id: 1,
-    title: "How AI Boosts Riyadh Property Profits",
-    excerpt: "Discover how artificial intelligence is revolutionizing property management in Riyadh, increasing returns by up to 40% for property owners.",
+    title: "How AI Is Revolutionizing Property Management",
+    excerpt: "Discover how artificial intelligence is transforming the short-term rental industry with smart pricing and automated operations.",
+    coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    date: "October 15, 2023",
     author: "Abdullah Mirza",
-    date: "May 15, 2023",
-    readTime: "8 min read",
-    category: "Technology",
-    image: "https://images.unsplash.com/photo-1550432163-9cb326104944?q=80&w=2670&auto=format&fit=crop",
-    featured: true
+    categories: ["Technology", "Property Management"],
+    readTime: "5 min read"
   },
   {
     id: 2,
-    title: "Riyadh's Top 5 Neighborhoods for Property Investment",
-    excerpt: "An in-depth analysis of the most promising areas in Riyadh for property investors, with data on ROI and growth potential.",
-    author: "Sarah Johnson",
-    date: "April 3, 2023",
-    readTime: "10 min read",
-    category: "Investment",
-    image: "https://images.unsplash.com/photo-1495954484750-af469f2f9be5?q=80&w=2670&auto=format&fit=crop",
-    featured: false
+    title: "Top Investment Destinations for Short-Term Rentals",
+    excerpt: "Explore the most profitable cities and neighborhoods for short-term rental investments in the Middle East.",
+    coverImage: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
+    date: "September 28, 2023",
+    author: "Vladimir Radchenko",
+    categories: ["Investment", "Market Research"],
+    readTime: "7 min read"
   },
   {
     id: 3,
-    title: "The Rise of Digital Nomads in Saudi Arabia",
-    excerpt: "How Saudi Arabia's Vision 2030 and new remote work policies are attracting digital nomads to Riyadh and other cities.",
-    author: "Vladimir Radchenko",
-    date: "March 22, 2023",
-    readTime: "7 min read",
-    category: "Trends",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2670&auto=format&fit=crop",
-    featured: false
+    title: "5 Tips for Maximizing Airbnb Earnings with Smart Pricing",
+    excerpt: "Learn effective strategies to optimize your pricing on Airbnb and other booking platforms to increase your revenue.",
+    coverImage: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d",
+    date: "September 10, 2023",
+    author: "Anna Miroshenchinko",
+    categories: ["Pricing Strategy", "Hosting Tips"],
+    readTime: "4 min read"
   },
   {
     id: 4,
-    title: "Designing the Perfect Short-Term Rental in Riyadh",
-    excerpt: "Expert tips on how to design and furnish your Riyadh property to maximize appeal and command premium rates.",
-    author: "Anna Miroshenchenko",
-    date: "February 18, 2023",
-    readTime: "6 min read",
-    category: "Design",
-    image: "https://images.unsplash.com/photo-1596900779744-2bdc4a90509a?q=80&w=2668&auto=format&fit=crop",
-    featured: false
+    title: "The Future of Smart Homes in the Hospitality Industry",
+    excerpt: "How smart home technology is enhancing guest experiences and streamlining property management.",
+    coverImage: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+    date: "August 22, 2023",
+    author: "Abdullah Mirza",
+    categories: ["Technology", "Guest Experience"],
+    readTime: "6 min read"
   },
   {
     id: 5,
-    title: "Understanding Saudi Arabia's Rental Laws for Property Owners",
-    excerpt: "A comprehensive guide to navigating the legal aspects of property rental in Saudi Arabia, with insights from legal experts.",
-    author: "Mohammad Al-Qahtani",
-    date: "January 30, 2023",
-    readTime: "12 min read",
-    category: "Legal",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2670&auto=format&fit=crop",
-    featured: false
+    title: "Understanding Vacation Rental Regulations in Saudi Arabia",
+    excerpt: "A comprehensive guide to navigating the legal landscape for short-term rentals in major Saudi cities.",
+    coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    date: "August 5, 2023",
+    author: "Vladimir Radchenko",
+    categories: ["Legal", "Regulations"],
+    readTime: "8 min read"
   },
   {
     id: 6,
-    title: "Sustainable Property Management Practices in Riyadh",
-    excerpt: "How eco-friendly property management is gaining traction in Riyadh and contributing to Saudi Arabia's sustainability goals.",
-    author: "Fatima Al-Saud",
-    date: "January 12, 2023",
-    readTime: "9 min read",
-    category: "Sustainability",
-    image: "https://images.unsplash.com/photo-1605142859862-978be7eba909?q=80&w=2670&auto=format&fit=crop",
-    featured: false
-  }
-];
-
-// Categories
-const categories = [
-  "All",
-  "Technology",
-  "Investment",
-  "Trends",
-  "Design",
-  "Legal",
-  "Sustainability"
+    title: "How to Create Instagrammable Spaces That Guests Love",
+    excerpt: "Design tips to make your rental property stand out on social media and attract more bookings.",
+    coverImage: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
+    date: "July 19, 2023",
+    author: "Anna Miroshenchinko",
+    categories: ["Design", "Marketing"],
+    readTime: "5 min read"
+  },
 ];
 
 const BlogPage = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
-  
-  // Filter posts based on search term and category
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                           post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = activeCategory === "All" || post.category === activeCategory;
-    return matchesSearch && matchesCategory;
-  });
-  
-  const featuredPost = blogPosts.find(post => post.featured);
-  
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
+    <MainLayout>
+      <Hero
+        title="Blog & Insights"
+        subtitle="Stay informed with the latest trends, tips, and insights about the short-term rental industry"
+        imageUrl="/lovable-uploads/3a8b0ffd-83af-452b-88e9-2f501ea9f46c.png"
+        height="small"
+      />
       
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-[#2957c3]/10 to-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Blog & Insights
-            </h1>
-            <p className="text-xl text-gray-600 mb-8">
-              Stay updated with the latest trends, tips, and insights on Riyadh's property market, 
-              investment opportunities, and hospitality industry.
-            </p>
-            
-            <div className="relative">
-              <Input 
-                type="text" 
-                placeholder="Search articles..." 
-                className="pl-10 pr-4 py-3 w-full text-base"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* Categories */}
-      <section className="py-6 bg-white border-b">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-wrap justify-center gap-2 md:gap-4">
-            {categories.map((category) => (
-              <Button 
-                key={category} 
-                variant={activeCategory === category ? "default" : "outline"}
-                className={activeCategory === category ? "bg-[#2957c3]" : ""}
-                onClick={() => setActiveCategory(category)}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
-        </div>
-      </section>
-      
-      {/* Featured Post */}
-      {featuredPost && (
-        <section className="py-12 bg-white">
-          <div className="container mx-auto px-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">Featured Article</h2>
-            
-            <div className="bg-white rounded-xl overflow-hidden shadow-lg">
-              <div className="md:flex">
-                <div className="md:w-1/2">
-                  <img 
-                    src={featuredPost.image} 
-                    alt={featuredPost.title}
-                    className="w-full h-72 md:h-full object-cover"
-                  />
-                </div>
-                <div className="md:w-1/2 p-6 md:p-8">
-                  <div className="flex items-center mb-4">
-                    <span className="bg-[#2957c3]/10 text-[#2957c3] text-sm font-medium px-3 py-1 rounded-full">
-                      {featuredPost.category}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{featuredPost.title}</h3>
-                  <p className="text-gray-600 mb-6">{featuredPost.excerpt}</p>
-                  
-                  <div className="flex items-center text-sm text-gray-500 mb-6">
-                    <User className="h-4 w-4 mr-1" />
-                    <span className="mr-4">{featuredPost.author}</span>
-                    <Calendar className="h-4 w-4 mr-1" />
-                    <span className="mr-4">{featuredPost.date}</span>
-                    <Clock className="h-4 w-4 mr-1" />
-                    <span>{featuredPost.readTime}</span>
-                  </div>
-                  
-                  <Button className="bg-[#2957c3]">
-                    Read Article <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-      
-      {/* All Posts */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">Latest Articles</h2>
-          
-          {filteredPosts.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-gray-500 text-lg">No articles found matching your criteria.</p>
-              <Button 
-                variant="link" 
-                className="mt-4 text-[#2957c3]"
-                onClick={() => {
-                  setSearchTerm("");
-                  setActiveCategory("All");
-                }}
-              >
-                Clear filters
-              </Button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post) => (
-                <div key={post.id} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
-                  <div className="h-52 overflow-hidden">
+      {/* Blog Content */}
+      <PageSection background="white">
+        <div className="flex flex-col md:flex-row gap-8">
+          {/* Main Content */}
+          <div className="w-full md:w-2/3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {blogPosts.map((post) => (
+                <article key={post.id} className="bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                  <div className="h-48 overflow-hidden">
                     <img 
-                      src={post.image} 
+                      src={post.coverImage} 
                       alt={post.title}
-                      className="w-full h-full object-cover transition-transform hover:scale-105"
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center mb-3">
-                      <span className="bg-[#2957c3]/10 text-[#2957c3] text-xs font-medium px-2 py-1 rounded-full">
-                        {post.category}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{post.title}</h3>
-                    <p className="text-gray-600 mb-4 text-sm">{post.excerpt}</p>
-                    
-                    <div className="flex items-center text-xs text-gray-500 mb-4">
+                    <div className="flex items-center text-sm text-muted-foreground mb-3">
+                      <Calendar className="h-3 w-3 mr-1" />
+                      <span>{post.date}</span>
+                      <span className="mx-2">•</span>
                       <User className="h-3 w-3 mr-1" />
-                      <span className="mr-3">{post.author}</span>
-                      <Clock className="h-3 w-3 mr-1" />
+                      <span>{post.author}</span>
+                      <span className="mx-2">•</span>
                       <span>{post.readTime}</span>
                     </div>
-                    
-                    <Button variant="link" className="p-0 text-[#2957c3]">
-                      Read More <ArrowRight className="ml-1 h-4 w-4" />
-                    </Button>
+                    <h3 className="text-xl font-bold mb-2 hover:text-[#2957c3] transition-colors">
+                      <a href={`/blog/${post.id}`}>{post.title}</a>
+                    </h3>
+                    <p className="text-gray-600 mb-4">{post.excerpt}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {post.categories.map((category, i) => (
+                        <span key={i} className="text-xs bg-gray-100 px-2 py-1 rounded-full">
+                          {category}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
-          )}
-          
-          {filteredPosts.length > 0 && (
+            
             <div className="mt-12 text-center">
-              <Button className="bg-[#2957c3]">
+              <Button variant="outline" className="px-8">
                 Load More Articles
               </Button>
             </div>
-          )}
-        </div>
-      </section>
-      
-      {/* Newsletter */}
-      <section className="py-16 bg-[#2957c3]/10">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Stay Updated</h2>
-            <p className="text-lg text-gray-600 mb-8">
-              Subscribe to our newsletter to receive the latest insights on Riyadh's property market, 
-              investment tips, and HabibiStay news.
-            </p>
+          </div>
+          
+          {/* Sidebar */}
+          <div className="w-full md:w-1/3">
+            <div className="bg-gray-50 p-6 rounded-lg mb-8">
+              <h3 className="text-lg font-semibold mb-4">Search Articles</h3>
+              <div className="relative">
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  type="search" 
+                  placeholder="Search..." 
+                  className="pl-10 bg-white" 
+                />
+              </div>
+            </div>
             
-            <div className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+            <div className="bg-gray-50 p-6 rounded-lg mb-8">
+              <h3 className="text-lg font-semibold mb-4">Categories</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a href="#" className="flex items-center justify-between text-gray-600 hover:text-[#2957c3] transition-colors">
+                    <span>Property Management</span>
+                    <span className="bg-gray-200 text-gray-700 text-xs font-medium px-2 py-0.5 rounded-full">12</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center justify-between text-gray-600 hover:text-[#2957c3] transition-colors">
+                    <span>Investment Tips</span>
+                    <span className="bg-gray-200 text-gray-700 text-xs font-medium px-2 py-0.5 rounded-full">8</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center justify-between text-gray-600 hover:text-[#2957c3] transition-colors">
+                    <span>Technology</span>
+                    <span className="bg-gray-200 text-gray-700 text-xs font-medium px-2 py-0.5 rounded-full">15</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center justify-between text-gray-600 hover:text-[#2957c3] transition-colors">
+                    <span>Guest Experience</span>
+                    <span className="bg-gray-200 text-gray-700 text-xs font-medium px-2 py-0.5 rounded-full">10</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="flex items-center justify-between text-gray-600 hover:text-[#2957c3] transition-colors">
+                    <span>Market Insights</span>
+                    <span className="bg-gray-200 text-gray-700 text-xs font-medium px-2 py-0.5 rounded-full">7</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            
+            <div className="bg-gray-50 p-6 rounded-lg">
+              <h3 className="text-lg font-semibold mb-4">Subscribe to Our Newsletter</h3>
+              <p className="text-gray-600 mb-4">Get the latest industry insights delivered straight to your inbox.</p>
               <Input 
                 type="email" 
                 placeholder="Your email address" 
-                className="flex-grow"
+                className="mb-3 bg-white" 
               />
-              <Button className="bg-[#2957c3]">
+              <Button className="w-full bg-[#2957c3] hover:bg-[#2957c3]/90">
                 Subscribe
               </Button>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Footer would go here, but we'll create a reusable Footer component later */}
-    </div>
+      </PageSection>
+    </MainLayout>
   );
 };
 
