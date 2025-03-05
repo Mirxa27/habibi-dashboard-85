@@ -15,7 +15,7 @@ interface HeroProps {
   children?: React.ReactNode;
 }
 
-const Hero = (props: HeroProps) => {
+const Hero: React.FC<HeroProps> = (props) => {
   const {
     title,
     subtitle,
