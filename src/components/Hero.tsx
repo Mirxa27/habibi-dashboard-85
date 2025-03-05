@@ -15,7 +15,7 @@ interface HeroProps {
   children?: React.ReactNode;
 }
 
-const Hero = ({
+const Hero: React.FC<HeroProps> = ({
   title,
   subtitle,
   imageUrl,
@@ -26,7 +26,7 @@ const Hero = ({
   overlay = true,
   height = "large",
   children,
-}: HeroProps) => {
+}) => {
   const heightClass = {
     small: "h-[50vh] min-h-[400px]",
     medium: "h-[70vh] min-h-[500px]",
