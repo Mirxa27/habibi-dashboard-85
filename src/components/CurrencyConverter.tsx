@@ -7,12 +7,14 @@ interface CurrencyConverterProps {
   amount: number;
   fromCurrency: string;
   toCurrency: string;
+  inline?: boolean; // Added the inline prop as optional
 }
 
 export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({
   amount,
   fromCurrency,
   toCurrency,
+  inline = false, // Default value is false
 }) => {
   const [convertedAmount, setConvertedAmount] = useState<number | null>(null);
   const [rate, setRate] = useState<number>(0.27); // Default approximate SAR to USD rate
@@ -28,6 +30,16 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({
   }, [amount, rate]);
 
   if (!convertedAmount) return null;
+
+  // If inline is true, render a simpler version without tooltip
+  if (inline) {
+    return (
+      <span className="text-sm text-gray-500">
+        <DollarSign className="inline h-3 w-3 mr-0.5" />
+        {convertedAmount} USD
+      </span>
+    );
+  }
 
   return (
     <TooltipProvider>
