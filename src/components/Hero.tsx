@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 interface HeroProps {
   title: string;
@@ -15,25 +16,37 @@ interface HeroProps {
   children?: React.ReactNode;
 }
 
-const Hero: React.FC<HeroProps> = (props) => {
-  const {
-    title,
-    subtitle,
-    imageUrl,
-    primaryButtonText,
-    primaryButtonLink,
-    secondaryButtonText,
-    secondaryButtonLink,
-    overlay = true,
-    height = "large",
-    children,
-  } = props;
+const Hero: React.FC<HeroProps> = ({
+  title,
+  subtitle,
+  imageUrl,
+  primaryButtonText,
+  primaryButtonLink,
+  secondaryButtonText,
+  secondaryButtonLink,
+  overlay = true,
+  height = "large",
+  children,
+}) => {
+  const navigate = useNavigate();
 
   const heightClass = {
     small: "h-[50vh] min-h-[400px]",
     medium: "h-[70vh] min-h-[500px]",
     large: "h-[90vh] min-h-[600px]",
   }[height];
+
+  const handlePrimaryClick = () => {
+    if (primaryButtonLink) {
+      navigate(primaryButtonLink);
+    }
+  };
+
+  const handleSecondaryClick = () => {
+    if (secondaryButtonLink) {
+      navigate(secondaryButtonLink);
+    }
+  };
 
   return (
     <div className={`relative ${heightClass}`}>
@@ -57,7 +70,7 @@ const Hero: React.FC<HeroProps> = (props) => {
                 <Button 
                   size="lg" 
                   className="bg-[#2957c3] hover:bg-[#2957c3]/90"
-                  onClick={() => primaryButtonLink && window.location.href = primaryButtonLink}
+                  onClick={handlePrimaryClick}
                 >
                   {primaryButtonText}
                 </Button>
@@ -67,7 +80,7 @@ const Hero: React.FC<HeroProps> = (props) => {
                   size="lg" 
                   variant="outline" 
                   className="bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border-white/50"
-                  onClick={() => secondaryButtonLink && window.location.href = secondaryButtonLink}
+                  onClick={handleSecondaryClick}
                 >
                   {secondaryButtonText}
                 </Button>

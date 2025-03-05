@@ -1,69 +1,156 @@
-# Welcome to your Lovable project
+# # Habibi Dashboard
 
-## Project info
+A complete property management system with a React frontend and FastAPI backend.
 
-**URL**: https://lovable.dev/projects/969ad2ed-0f9c-4789-9527-f1c22d493d7a
+## Features
 
-## How can I edit this code?
+### Backend (FastAPI)
+- User authentication with JWT tokens
+- Property management system
+- Booking system with availability calendar
+- Financial data aggregation and reporting
+- Owner management and communication
+- Investment tracking and ROI calculations
+- Integration with the Sara AI assistant
+- PostgreSQL database with SQLAlchemy
 
-There are several ways of editing your application.
+### Frontend (React)
+- Modern React with TypeScript
+- State management with React Query
+- Form validation with Zod and React Hook Form
+- Responsive UI with shadcn UI components and Tailwind CSS
+- Protected routes based on authentication
+- Real-time dashboard updates
 
-**Use Lovable**
+## Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/969ad2ed-0f9c-4789-9527-f1c22d493d7a) and start prompting.
+### Prerequisites
+- Docker and Docker Compose
+- Node.js (v18+) for local development
+- Python 3.11+ for local development
 
-Changes made via Lovable will be committed automatically to this repo.
+### Setup and Installation
 
-**Use your preferred IDE**
+#### Using Docker (Recommended)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
+1. Clone the repository
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+git clone https://github.com/yourusername/habibi-dashboard.git
+cd habibi-dashboard
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Start the application with Docker Compose
+```sh
+docker-compose up
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+This will start:
+- PostgreSQL database on port 5432
+- Backend API on port 8000
+- Frontend development server on port 5173
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Access the application:
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/api/v1/docs
+
+#### Local Development Setup
+
+##### Backend
+
+1. Set up a Python virtual environment
+```sh
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Set up the database (requires PostgreSQL installed)
+```sh
+# Create a .env file with your database settings
+alembic upgrade head
+```
+
+3. Run the backend server
+```sh
+uvicorn app.main:app --reload
+```
+
+##### Frontend
+
+1. Install dependencies
+```sh
+npm install
+```
+
+2. Start the development server
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Default Credentials
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+For development purposes, a default admin user is created:
+- Email: admin@habibi.com
+- Password: admin
 
-**Use GitHub Codespaces**
+## Project Structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+habibi-dashboard/
+├── backend/              # FastAPI backend
+│   ├── app/              # Application code
+│   │   ├── api/          # API endpoints
+│   │   ├── core/         # Core functionality (config, security)
+│   │   ├── crud/         # Database CRUD operations
+│   │   ├── db/           # Database setup
+│   │   ├── models/       # SQLAlchemy models
+│   │   ├── schemas/      # Pydantic schemas
+│   │   ├── services/     # Business logic
+│   │   └── main.py       # Application entry point
+│   ├── migrations/       # Alembic migrations
+│   └── tests/            # Backend tests
+├── src/                  # React frontend
+│   ├── api/              # API client services
+│   ├── components/       # React components
+│   ├── contexts/         # React contexts
+│   ├── hooks/            # Custom React hooks
+│   ├── layouts/          # Page layouts
+│   ├── lib/              # Utility functions
+│   └── pages/            # Page components
+├── docker-compose.yml    # Docker Compose configuration
+├── Dockerfile.frontend   # Frontend Dockerfile
+└── backend/Dockerfile    # Backend Dockerfile
+```
 
-## What technologies are used for this project?
+## Testing
 
-This project is built with .
+### Backend Tests
+```sh
+cd backend
+pytest
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Frontend Tests
+```sh
+npm test
+```
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/969ad2ed-0f9c-4789-9527-f1c22d493d7a) and click on Share -> Publish.
+The application can be deployed using Docker Compose with a few adjustments for production:
 
-## I want to use a custom domain - is that possible?
+1. Update the environment variables in `docker-compose.yml`:
+   - Set a secure `SECRET_KEY`
+   - Update `BACKEND_CORS_ORIGINS` to your production domains
+   - Set up proper database credentials
 
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+2. Build and start the containers:
+```sh
+docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+```
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
