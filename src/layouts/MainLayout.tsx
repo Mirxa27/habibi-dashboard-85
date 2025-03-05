@@ -7,14 +7,16 @@ import Sara from "@/components/Sara";
 interface MainLayoutProps {
   children: React.ReactNode;
   showSara?: boolean;
+  className?: string;
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ 
   children, 
-  showSara = true 
+  showSara = true,
+  className = "" 
 }) => {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={`flex flex-col min-h-screen bg-gray-50 ${className}`}>
       <Navbar />
       <main className="flex-grow">
         {children}

@@ -14,11 +14,11 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, onOptionClick }) => 
       <div 
         className={`max-w-[80%] rounded-lg p-3 ${
           message.sender === 'user' 
-            ? 'bg-[#2957c3] text-white rounded-tr-none' 
-            : 'bg-gray-100 text-gray-800 rounded-tl-none'
+            ? 'bg-[#2957c3] text-white rounded-tr-none shadow-sm' 
+            : 'bg-gray-100 text-gray-800 rounded-tl-none shadow-sm'
         }`}
       >
-        <p>{message.text}</p>
+        <p className="text-sm">{message.text}</p>
         
         {/* Quick reply options */}
         {message.options && (
@@ -27,7 +27,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, onOptionClick }) => 
               <button 
                 key={i}
                 onClick={() => onOptionClick(option)}
-                className={`text-xs py-1 px-3 rounded-full ${
+                className={`text-xs py-1 px-3 rounded-full transition-colors ${
                   message.sender === 'sara' 
                     ? 'bg-[#2957c3] text-white hover:bg-[#2957c3]/80' 
                     : 'bg-white text-[#2957c3] hover:bg-gray-100'
@@ -47,7 +47,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, onOptionClick }) => 
                 key={i}
                 onClick={action.onClick}
                 variant="outline"
-                className="w-full flex items-center justify-center bg-white text-[#2957c3] border-[#2957c3] hover:bg-[#2957c3]/10"
+                className="w-full flex items-center justify-center bg-white text-[#2957c3] border-[#2957c3] hover:bg-[#2957c3]/10 transition-colors"
                 size="sm"
               >
                 <span className="mr-2">{action.icon}</span>

@@ -19,11 +19,32 @@ const Sara = () => {
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
+    if (!isOpen) {
+      // When opening chat, add a dynamic welcome message if it's a new conversation
+      if (messages.length === 1) {
+        setTimeout(() => {
+          setMessages([
+            ...messages,
+            { 
+              text: "I can help you with bookings, property listings, or answer questions about our investment opportunities. What can I assist you with today?", 
+              sender: "sara",
+              options: ["Book a stay", "List my property", "Investment options", "Ask a question"]
+            }
+          ]);
+        }, 500);
+      }
+    }
   };
 
   const handleSendMessage = (text: string) => {
     // Add user message
     setMessages([...messages, { text, sender: "user" }]);
+    
+    // Show typing indicator
+    toast({
+      title: "Sara is typing...",
+      duration: 1000,
+    });
     
     // Process user message and respond with delay for natural feel
     setTimeout(() => {
@@ -35,6 +56,12 @@ const Sara = () => {
   const handleOptionClick = (option: string) => {
     // Handle predefined option clicks
     setMessages([...messages, { text: option, sender: "user" }]);
+    
+    // Show typing indicator
+    toast({
+      title: "Sara is typing...",
+      duration: 1000,
+    });
     
     setTimeout(() => {
       const response = generateOptionResponse(
@@ -57,6 +84,7 @@ const Sara = () => {
       title: "Property Listings",
       description: "Opening property listings page...",
     });
+    window.location.href = "/properties";
   };
 
   const handleCheckAvailability = () => {
@@ -64,6 +92,7 @@ const Sara = () => {
       title: "Check Availability",
       description: "Opening booking calendar...",
     });
+    window.location.href = "/bookings";
   };
 
   const handlePropertyListing = () => {
@@ -71,6 +100,7 @@ const Sara = () => {
       title: "List Your Property",
       description: "Opening property listing form...",
     });
+    window.location.href = "/owners";
   };
 
   const handleScheduleConsultation = () => {
@@ -78,6 +108,7 @@ const Sara = () => {
       title: "Consultation",
       description: "Opening consultation scheduler...",
     });
+    window.location.href = "/contact";
   };
 
   const handleViewInvestments = () => {
@@ -85,6 +116,7 @@ const Sara = () => {
       title: "Investment Opportunities",
       description: "Opening investment opportunities page...",
     });
+    window.location.href = "/financial";
   };
 
   const handleSpeakToAdvisor = () => {
@@ -92,6 +124,7 @@ const Sara = () => {
       title: "Investment Advisor",
       description: "Connecting you with an investment advisor...",
     });
+    window.location.href = "/contact";
   };
 
   // Auto-scroll to bottom of messages
@@ -104,7 +137,7 @@ const Sara = () => {
       {/* Chat bubble button */}
       <Button
         onClick={toggleChat}
-        className={`rounded-full w-16 h-16 shadow-lg ${
+        className={`rounded-full w-16 h-16 shadow-lg transition-colors duration-300 ${
           isOpen ? "bg-red-500 hover:bg-red-600" : "bg-[#2957c3] hover:bg-[#2957c3]/90"
         }`}
         aria-label={isOpen ? "Close chat" : "Open chat with Sara"}
@@ -114,7 +147,7 @@ const Sara = () => {
       
       {/* Chat window */}
       {isOpen && (
-        <Card className="absolute bottom-20 right-0 w-[350px] max-h-[500px] shadow-xl flex flex-col overflow-hidden">
+        <Card className="absolute bottom-20 right-0 w-[350px] max-h-[500px] shadow-xl flex flex-col overflow-hidden animate-fade-in">
           {/* Chat header */}
           <div className="bg-[#2957c3] text-white p-4 flex items-center">
             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
@@ -135,7 +168,7 @@ const Sara = () => {
           </div>
           
           {/* Chat messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[300px]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[300px] bg-gray-50">
             {messages.map((message, index) => (
               <ChatMessage 
                 key={index} 

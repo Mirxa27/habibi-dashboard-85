@@ -20,19 +20,20 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-3 border-t">
+    <form onSubmit={handleSubmit} className="p-3 border-t bg-white">
       <div className="flex items-center">
         <Input
           type="text"
           placeholder="Type your message..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="flex-1"
+          className="flex-1 border-gray-200 focus:ring-[#2957c3]"
         />
         <Button 
           type="submit" 
           size="icon" 
-          className="ml-2 bg-[#2957c3] hover:bg-[#2957c3]/90"
+          className="ml-2 bg-[#2957c3] hover:bg-[#2957c3]/90 transition-colors"
+          disabled={!input.trim()}
         >
           <Send size={18} />
         </Button>
