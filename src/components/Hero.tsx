@@ -34,7 +34,7 @@ const Hero: React.FC<HeroProps> = ({
   }[height];
 
   return (
-    <section className={`relative ${heightClass}`}>
+    <div className={`relative ${heightClass}`}>
       {overlay && <div className="absolute inset-0 bg-black/40 z-10"></div>}
       <img 
         src={imageUrl} 
@@ -81,7 +81,7 @@ const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 };
 
