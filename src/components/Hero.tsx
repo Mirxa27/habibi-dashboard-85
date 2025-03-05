@@ -15,18 +15,20 @@ interface HeroProps {
   children?: React.ReactNode;
 }
 
-const Hero: React.FC<HeroProps> = ({
-  title,
-  subtitle,
-  imageUrl,
-  primaryButtonText,
-  primaryButtonLink,
-  secondaryButtonText,
-  secondaryButtonLink,
-  overlay = true,
-  height = "large",
-  children,
-}) => {
+const Hero = (props: HeroProps) => {
+  const {
+    title,
+    subtitle,
+    imageUrl,
+    primaryButtonText,
+    primaryButtonLink,
+    secondaryButtonText,
+    secondaryButtonLink,
+    overlay = true,
+    height = "large",
+    children,
+  } = props;
+
   const heightClass = {
     small: "h-[50vh] min-h-[400px]",
     medium: "h-[70vh] min-h-[500px]",
