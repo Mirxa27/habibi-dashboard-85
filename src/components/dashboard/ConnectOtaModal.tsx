@@ -88,6 +88,9 @@ export function ConnectOtaModal({ open, onOpenChange }: ConnectOtaModalProps) {
     }, 1500);
   };
   
+  // Generate the auth link URL using the selected channel's ID
+  const authLinkUrl = `https://auth.habibistay.com/${selectedChannel.id}`;
+  
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md overflow-hidden">
@@ -179,7 +182,7 @@ export function ConnectOtaModal({ open, onOpenChange }: ConnectOtaModalProps) {
               </div>
               
               <div className="max-w-xs mx-auto bg-muted/50 rounded-md py-2 px-3 flex items-center justify-between">
-                <code className="text-xs">https://auth.habibistay.com/{channelId}</code>
+                <code className="text-xs">{authLinkUrl}</code>
                 <Button size="icon" variant="ghost" className="h-8 w-8">
                   <Copy className="h-3.5 w-3.5" />
                 </Button>
