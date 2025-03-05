@@ -119,9 +119,10 @@ const BookingForm = () => {
                         selected={endDate}
                         onSelect={setEndDate}
                         initialFocus
-                        disabled={(date) => {
-                          // Disable dates before the check-in date
-                          return date < (new Date() ?? new Date());
+                        disabled={(dateToCheck) => {
+                          // Disable dates before the check-in date or current date
+                          const today = new Date();
+                          return dateToCheck < (date || today);
                         }}
                       />
                     </PopoverContent>

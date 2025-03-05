@@ -108,5 +108,8 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [
+		// @ts-expect-error - this plugin doesn't have proper TS types
+		import("tailwindcss-animate").then(plugin => plugin.default),
+	],
 } satisfies Config;

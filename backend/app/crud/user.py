@@ -1,0 +1,93 @@
+from typing import Any, Dict, Optional, Union, List
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.security import get_password_hash, verify_password
+from app.models.user import User
+from app.schemas.user import UserCreate, UserUpdate
+
+
+async def get(db: AsyncSession, id: UUID) -> Optional[User]:
+    result = await db.execute(select(User).filter(User.id == id))
+    return result.scalars().first()
+
+
+async def get_by_email(db: AsyncSession, email: str) -> Optional[User]:
+    result = await db.execute(select(User).filter(User.email == email))
+    return result.scalars().first()
+
+
+async def get_multi(
+    db: AsyncSession, *, skip: int = 0, limit: int = 100
+) -> List[User]:
+    result = await db.execute(select(User).offset(skip).limit(limit))
+    return result.scalars().all()
+
+
+async def create(db: AsyncSession, *, obj_in: UserCreate) -> User:
+    db_obj = User(
+        email=obj_in.email,
+        hashed_password=get_password_hash(obj_in.password),
+        first_name=obj_in.first_name,
+        last_name=obj_in.last_name,
+        phone_number=obj_in.phone_number,
+        profile_picture=obj_in.profile_picture,
+        is_active=obj_in.is_active,
+        is_superuser=obj_in.is_superuser,
+    )
+    db.add(db_obj)
+    await db.commit()
+    await db.refresh(db_obj)
+    return db_obj
+
+
+async def update(
+    db: AsyncSession, *, db_obj: User, obj_in: Union[UserUpdate, Dict[str, Any]]
+) -> User:
+    if isinstance(obj_in, dict):
+        update_data = obj_in
+    else:
+        update_data = obj_in.model_dump(exclude_unset=True)
+    
+    if "password" in update_data and update_data["password"]:
+        hashed_password = get_password_hash(update_data["password"])
+        del update_data["password"]
+        update_data["hashed_password"] = hashed_password
+    
+    for field in update_data:
+        if hasattr(db_obj, field):
+            setattr(db_obj, field, update_data[field])
+    
+    db.add(db_obj)
+    await db.commit()
+    await db.refresh(db_obj)
+    return db_obj
+
+
+async def delete(db: AsyncSession, *, id: UUID) -> Optional[User]:
+    user = await get(db, id)
+    if user:
+        await db.delete(user)
+        await db.commit()
+    return user
+
+
+async def authenticate(
+    db: AsyncSession, *, email: str, password: str
+) -> Optional[User]:
+    user = await get_by_email(db, email=email)
+    if not user:
+        return None
+    if not verify_password(password, user.hashed_password):
+        return None
+    return user
+
+
+async def is_active(user: User) -> bool:
+    return user.is_active
+
+
+async def is_superuser(user: User) -> bool:
+    return user.is_superuser
