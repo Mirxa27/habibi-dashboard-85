@@ -1,6 +1,7 @@
 
 import { Message } from "./types";
 import { Home, Calendar, Wallet } from "lucide-react";
+import React from "react";
 
 export const generateSaraResponse = (userInput: string): Message => {
   const lowercaseInput = userInput.toLowerCase();
@@ -46,8 +47,16 @@ export const generateOptionResponse = (
       text: "We have several luxury properties available in Riyadh. Would you like to see our villas, apartments, or all available properties?",
       sender: "sara",
       actions: [
-        { icon: <Home size={16} />, text: "Browse properties", onClick: handlePropertyBrowse },
-        { icon: <Calendar size={16} />, text: "Check availability", onClick: handleCheckAvailability }
+        { 
+          icon: React.createElement(Home, { size: 16 }), 
+          text: "Browse properties", 
+          onClick: handlePropertyBrowse 
+        },
+        { 
+          icon: React.createElement(Calendar, { size: 16 }), 
+          text: "Check availability", 
+          onClick: handleCheckAvailability 
+        }
       ]
     };
   } else if (selectedOption === "Learn about owner services" || selectedOption === "List my property") {
@@ -55,8 +64,16 @@ export const generateOptionResponse = (
       text: "Our property management service increases your rental income by an average of 35%. We handle everything from photography to guest management, maintenance, and cleaning.",
       sender: "sara",
       actions: [
-        { icon: <Home size={16} />, text: "List property now", onClick: handlePropertyListing },
-        { icon: <Calendar size={16} />, text: "Schedule consultation", onClick: handleScheduleConsultation }
+        { 
+          icon: React.createElement(Home, { size: 16 }), 
+          text: "List property now", 
+          onClick: handlePropertyListing 
+        },
+        { 
+          icon: React.createElement(Calendar, { size: 16 }), 
+          text: "Schedule consultation", 
+          onClick: handleScheduleConsultation 
+        }
       ]
     };
   } else if (selectedOption === "Investment details" || selectedOption === "Investment options") {
@@ -64,8 +81,16 @@ export const generateOptionResponse = (
       text: "Invest in Riyadh's property market with as little as 10,000 SAR. Our properties deliver 15-20% annual returns, fully managed by our expert team.",
       sender: "sara",
       actions: [
-        { icon: <Wallet size={16} />, text: "View opportunities", onClick: handleViewInvestments },
-        { icon: <Calendar size={16} />, text: "Speak to advisor", onClick: handleSpeakToAdvisor }
+        { 
+          icon: React.createElement(Wallet, { size: 16 }), 
+          text: "View opportunities", 
+          onClick: handleViewInvestments 
+        },
+        { 
+          icon: React.createElement(Calendar, { size: 16 }), 
+          text: "Speak to advisor", 
+          onClick: handleSpeakToAdvisor 
+        }
       ]
     };
   } else {
