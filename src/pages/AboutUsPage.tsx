@@ -1,8 +1,9 @@
-
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
 import { Building, Users, Briefcase, Award, Target, Heart, ArrowRight } from "lucide-react";
+import Footer from "@/components/Footer";
+import Sara from "@/components/Sara";
 
 const AboutUsPage = () => {
   return (
@@ -349,7 +350,11 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      {/* Footer would go here, but we'll create a reusable Footer component later */}
+      {/* Sara AI Assistant */}
+      <Sara />
+      
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
