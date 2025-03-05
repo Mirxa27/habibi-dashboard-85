@@ -7,7 +7,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import HomePage from "./pages/HomePage";
 import NotFound from "./pages/NotFound";
+import BookingsPage from "./pages/BookingsPage";
+import PropertiesPage from "./pages/PropertiesPage";
+import FinancialPage from "./pages/FinancialPage";
+import OwnersPage from "./pages/OwnersPage";
+import SettingsPage from "./pages/SettingsPage";
 
+// Create a client
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -19,11 +25,11 @@ const App = () => (
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/dashboard" element={<Index />} />
-          <Route path="/properties" element={<Index />} />
-          <Route path="/financial" element={<Index />} />
-          <Route path="/bookings" element={<Index />} />
-          <Route path="/owners" element={<Index />} />
-          <Route path="/settings" element={<Index />} />
+          <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/financial" element={<FinancialPage />} />
+          <Route path="/bookings" element={<BookingsPage />} />
+          <Route path="/owners" element={<OwnersPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
