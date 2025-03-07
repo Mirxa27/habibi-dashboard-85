@@ -27,12 +27,7 @@ jobs:
         env:
           VITE_API_URL: https://habibistay.com/api
 
-      - name: Deploy to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: 82.112.251.126
-          username: u221943340.admin
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: ./public_html/
-          port: 21
+      # Using Hostinger webhook for deployment instead of FTP
+      - name: Trigger Hostinger webhook
+        run: |
+          curl -X POST https://webhooks.hostinger.com/deploy/fb8185416e990fcdc170402be1b28027
