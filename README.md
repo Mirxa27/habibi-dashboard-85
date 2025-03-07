@@ -139,6 +139,7 @@ npm test
 
 ## Deployment
 
+### Docker Deployment
 The application can be deployed using Docker Compose with a few adjustments for production:
 
 1. Update the environment variables in `docker-compose.yml`:
@@ -150,6 +151,21 @@ The application can be deployed using Docker Compose with a few adjustments for 
 ```sh
 docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
+
+### Hostinger Cloud Deployment
+
+This project is configured to deploy automatically to Hostinger Cloud using GitHub Actions. When you push changes to the main branch, GitHub Actions will:
+
+1. Build the project
+2. Deploy the built files to Hostinger via FTP
+
+#### Setting up deployment secrets
+
+Add the following secrets to your GitHub repository:
+
+- `FTP_SERVER`: Your Hostinger FTP server address
+- `FTP_USERNAME`: Your Hostinger FTP username
+- `FTP_PASSWORD`: Your Hostinger FTP password
 
 ## License
 
