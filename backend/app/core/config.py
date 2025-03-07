@@ -24,10 +24,10 @@ class Settings(BaseSettings):
 
     PROJECT_NAME: str
     
-    POSTGRES_SERVER: str = "localhost"
-    POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "postgres"
-    POSTGRES_DB: str = "habibi_dashboard"
+    POSTGRES_SERVER: str = os.getenv("DB_HOST", "localhost")
+    POSTGRES_USER: str = os.getenv("DB_USER", "postgres")
+    POSTGRES_PASSWORD: str = os.getenv("DB_PASSWORD", "postgres")
+    POSTGRES_DB: str = os.getenv("DB_NAME", "habibi_dashboard")
     DATABASE_URI: Optional[PostgresDsn] = None
 
     @field_validator("DATABASE_URI", mode="before")
