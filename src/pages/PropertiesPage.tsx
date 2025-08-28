@@ -148,14 +148,14 @@ const PropertiesPage = () => {
   return (
     <DashboardLayout>
       <div className="fade-in">
-        <div className="flex items-center justify-between mb-6 pt-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Properties</h1>
-          <div className="flex space-x-2">
-            <Button variant="outline" size="sm" className="h-9">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pt-2">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Properties</h1>
+          <div className="flex flex-col xs:flex-row gap-2 sm:space-x-2">
+            <Button variant="outline" size="sm" className="h-9 w-full xs:w-auto">
               <Filter className="h-4 w-4 mr-2" />
               Filter
             </Button>
-            <Button size="sm" className="h-9" onClick={handleAddProperty}>
+            <Button size="sm" className="h-9 w-full xs:w-auto" onClick={handleAddProperty}>
               <Plus className="h-4 w-4 mr-2" />
               Add Property
             </Button>
@@ -208,7 +208,7 @@ const PropertiesPage = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
             {filteredProperties.length > 0 ? (
               filteredProperties.map((property, index) => (
                 <div key={property.id} className="slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
@@ -216,7 +216,7 @@ const PropertiesPage = () => {
                 </div>
               ))
             ) : (
-              <div className="col-span-3 py-12 text-center text-muted-foreground">
+              <div className="col-span-full py-12 text-center text-muted-foreground">
                 <Building className="h-12 w-12 mx-auto mb-4 opacity-20" />
                 <h3 className="text-lg font-medium mb-1">No properties found</h3>
                 <p>Try adjusting your search or filters</p>
@@ -225,8 +225,8 @@ const PropertiesPage = () => {
           </div>
           
           {filteredProperties.length > 0 && (
-            <div className="mt-4 flex justify-center">
-              <Button variant="ghost" className="text-muted-foreground">
+            <div className="mt-6 flex justify-center">
+              <Button variant="ghost" className="text-muted-foreground w-full sm:w-auto">
                 View All Properties
                 <ChevronRight className="h-4 w-4 ml-1" />
               </Button>

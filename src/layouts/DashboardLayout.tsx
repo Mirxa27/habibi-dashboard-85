@@ -25,17 +25,19 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="min-h-screen flex w-full bg-background">
         <DashboardSidebar />
         
-        <div className="flex-1 flex flex-col min-h-screen">
+        <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
           <DashboardHeader 
             onConnectOta={() => setConnectModalOpen(true)}
             onRefreshData={handleRefreshData}
           />
           
-          <main className="flex-1 px-6 pb-6">
-            {children}
+          <main className="flex-1 px-4 md:px-6 pb-6 overflow-auto">
+            <div className="max-w-full">
+              {children}
+            </div>
           </main>
         </div>
         
