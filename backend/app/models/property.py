@@ -1,5 +1,8 @@
-from typing import List, Optional
-from sqlalchemy import Boolean, Column, String, ForeignKey, Integer, Float, Text, Table, JSON
+from typing import Optional, List
+from datetime import date, time
+from decimal import Decimal
+
+from sqlalchemy import Column, String, Float, Integer, Boolean, ForeignKey, Date, Text, DECIMAL, Time, JSON
 from sqlalchemy.dialects.postgresql import UUID, ARRAY
 from sqlalchemy.orm import relationship
 
@@ -7,64 +10,140 @@ from app.db.base_class import Base
 
 
 class Property(Base):
-    name = Column(String, nullable=False, index=True)
-    description = Column(Text, nullable=True)
-    address = Column(String, nullable=False)
-    city = Column(String, nullable=False)
-    state = Column(String, nullable=False)
-    country = Column(String, nullable=False)
-    zip_code = Column(String, nullable=False)
-    property_type = Column(String, nullable=False)  # Apartment, House, Villa, etc.
-    bedrooms = Column(Integer, nullable=False)
-    bathrooms = Column(Integer, nullable=False)
-    max_guests = Column(Integer, nullable=False, default=1)
-    size_sqft = Column(Float, nullable=True)
+    __tablename__ = "properties"
     
-    # Owner info
-    owner_id = Column(UUID(as_uuid=True), ForeignKey("user.id"), nullable=False)
-    owner = relationship("User", back_populates="properties")
+    # Basic Information
+    owner_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"))
+    title = Column(String(255), nullable=False)
+    description = Column(Text)
+    property_type = Column(String(50), nullable=False)  # apartment, villa, office, retail, warehouse
+    status = Column(String(50), default="draft")  # draft, active, inactive, sold, rented
     
-    # Property managers (for staff who can manage the property)
+    # Location
+    address_line1 = Column(String(255))
+    address_line2 = Column(String(255))
+    city = Column(String(100), index=True)
+    state_province = Column(String(100))
+    postal_code = Column(String(20))
+    country = Column(String(100))
+    latitude = Column(DECIMAL(10, 8))
+    longitude = Column(DECIMAL(11, 8))
+    
+    # Property Details
+    size_sqft = Column(DECIMAL(10, 2))
+    bedrooms = Column(Integer)
+    bathrooms = Column(DECIMAL(3, 1))
+    parking_spaces = Column(Integer)
+    year_built = Column(Integer)
+    
+    # Pricing
+    price = Column(DECIMAL(15, 2), index=True)
+    rental_price = Column(DECIMAL(10, 2))
+    currency = Column(String(3), default="USD")
+    
+    # Features and Policies
+    is_featured = Column(Boolean, default=False)
+    is_available = Column(Boolean, default=True)
+    available_from = Column(Date)
+    minimum_lease_term = Column(Integer)  # in months
+    maximum_occupancy = Column(Integer)
+    pet_policy = Column(String(50))
+    smoking_allowed = Column(Boolean, default=False)
+    
+    # JSON fields for flexible data
+    utilities_included = Column(JSON, default=list)
+    property_features = Column(JSON, default=list)
+    nearby_amenities = Column(JSON, default=list)
+    
+    # Rules and Policies
+    house_rules = Column(Text)
+    cancellation_policy = Column(Text)
+    check_in_time = Column(Time)
+    check_out_time = Column(Time)
+    
+    # Fees
+    security_deposit = Column(DECIMAL(10, 2))
+    cleaning_fee = Column(DECIMAL(10, 2))
+    service_fee_percentage = Column(DECIMAL(5, 2))
+    tax_percentage = Column(DECIMAL(5, 2))
+    
+    # Media
+    virtual_tour_url = Column(Text)
+    floor_plan_url = Column(Text)
+    
+    # Ratings and Analytics
+    energy_rating = Column(String(10))
+    total_views = Column(Integer, default=0)
+    average_rating = Column(DECIMAL(3, 2))
+    total_reviews = Column(Integer, default=0)
+    
+    # SEO
+    seo_title = Column(String(255))
+    seo_description = Column(Text)
+    seo_keywords = Column(ARRAY(String))
+    
+    # Metadata
+    metadata = Column(JSON, default=dict)
+    
+    # Relationships
+    owner = relationship("User", back_populates="properties", foreign_keys=[owner_id])
+    bookings = relationship("Booking", back_populates="property", cascade="all, delete-orphan")
+    investments = relationship("Investment", back_populates="property", cascade="all, delete-orphan")
+    amenities = relationship("PropertyAmenity", back_populates="property", cascade="all, delete-orphan")
+    images = relationship("PropertyImage", back_populates="property", cascade="all, delete-orphan")
+    maintenance_requests = relationship("MaintenanceRequest", back_populates="property", cascade="all, delete-orphan")
+    transactions = relationship("Transaction", back_populates="property")
+    documents = relationship("Document", back_populates="property")
     managers = relationship(
         "User",
-        secondary="property_managers", 
+        secondary="property_managers",
         back_populates="managed_properties"
     )
     
-    # Property details
-    amenities = Column(ARRAY(String), nullable=True)
-    images = Column(ARRAY(String), nullable=True)
-    main_image = Column(String, nullable=True)
+    def calculate_total_price(self, nights: int, guests: int = 1) -> dict:
+        """Calculate total price for booking"""
+        base_total = float(self.rental_price or 0) * nights
+        cleaning = float(self.cleaning_fee or 0)
+        service = base_total * float(self.service_fee_percentage or 0) / 100
+        taxes = (base_total + service) * float(self.tax_percentage or 0) / 100
+        
+        return {
+            "base_price": base_total,
+            "cleaning_fee": cleaning,
+            "service_fee": service,
+            "taxes": taxes,
+            "total": base_total + cleaning + service + taxes,
+            "currency": self.currency
+        }
+
+
+class PropertyAmenity(Base):
+    __tablename__ = "property_amenities"
     
-    # Pricing and availability
-    base_price = Column(Float, nullable=False)
-    cleaning_fee = Column(Float, nullable=True, default=0)
-    security_deposit = Column(Float, nullable=True, default=0)
-    min_nights = Column(Integer, nullable=False, default=1)
-    max_nights = Column(Integer, nullable=True)
-    
-    # Property status
-    is_active = Column(Boolean, default=True)
-    is_featured = Column(Boolean, default=False)
-    
-    # Channel management
-    external_ids = Column(JSON, nullable=True)  # {airbnb: "id1", booking: "id2"}
+    property_id = Column(UUID(as_uuid=True), ForeignKey("properties.id", ondelete="CASCADE"))
+    category = Column(String(50))  # kitchen, bathroom, entertainment, security, outdoor
+    name = Column(String(100), nullable=False)
+    description = Column(Text)
+    icon = Column(String(50))
+    is_premium = Column(Boolean, default=False)
     
     # Relationships
-    bookings = relationship("Booking", back_populates="property")
-    transactions = relationship("Transaction", back_populates="property")
-    reports = relationship("FinancialReport", back_populates="property")
-    investments = relationship("Investment", back_populates="property")
-    
-    # For availability calendar - this can be optimized with a specialized system
-    # but for simplicity we keep it here
-    unavailable_dates = relationship("UnavailableDate", back_populates="property")
+    property = relationship("Property", back_populates="amenities")
 
 
-class UnavailableDate(Base):
-    property_id = Column(UUID(as_uuid=True), ForeignKey("property.id"), nullable=False)
-    date_from = Column(String, nullable=False)  # ISO format date
-    date_to = Column(String, nullable=False)  # ISO format date
-    reason = Column(String, nullable=True)  # Booking, Maintenance, etc.
+class PropertyImage(Base):
+    __tablename__ = "property_images"
     
-    property = relationship("Property", back_populates="unavailable_dates")
+    property_id = Column(UUID(as_uuid=True), ForeignKey("properties.id", ondelete="CASCADE"))
+    image_url = Column(Text, nullable=False)
+    thumbnail_url = Column(Text)
+    caption = Column(String(255))
+    image_type = Column(String(50))  # main, bedroom, bathroom, kitchen, exterior, amenity
+    display_order = Column(Integer, default=0)
+    is_primary = Column(Boolean, default=False)
+    width = Column(Integer)
+    height = Column(Integer)
+    size_bytes = Column(Integer)
+    
+    # Relationships
+    property = relationship("Property", back_populates="images")
