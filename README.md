@@ -1,26 +1,70 @@
-# # Habibi Dashboard
+# Habibi Dashboard
 
-A complete property management system with a React frontend and FastAPI backend.
+A complete property management system with a React frontend and FastAPI backend. Full-featured, production-ready platform for managing short-term rental properties with booking system, financial tracking, and comprehensive admin panel.
 
-## Features
+## ✨ Features
 
-### Backend (FastAPI)
-- User authentication with JWT tokens
-- Property management system
-- Booking system with availability calendar
-- Financial data aggregation and reporting
-- Owner management and communication
-- Investment tracking and ROI calculations
-- Integration with the Sara AI assistant
-- PostgreSQL database with SQLAlchemy
+### 🏠 Property Management
+- Complete property CRUD operations with full validation
+- Property search and filtering system
+- Multi-image upload and management
+- Availability calendar management
+- Dynamic pricing and fee structure
+- Property performance analytics
+- Owner and manager access control
 
-### Frontend (React)
-- Modern React with TypeScript
-- State management with React Query
-- Form validation with Zod and React Hook Form
-- Responsive UI with shadcn UI components and Tailwind CSS
-- Protected routes based on authentication
-- Real-time dashboard updates
+### 📅 Booking System
+- Real-time availability checking
+- Automated booking confirmation and payment processing
+- Guest management and communication
+- Check-in/check-out workflow
+- Booking modification and cancellation handling
+- Multi-channel booking support (direct, Airbnb, Booking.com)
+
+### 💰 Financial Management
+- Comprehensive financial tracking and reporting
+- Real-time ROI calculations and performance metrics
+- Automated expense categorization
+- Monthly and yearly financial reports
+- Revenue optimization analytics
+- Commission tracking for property managers
+
+### 👥 User Management & Authentication
+- JWT-based authentication with refresh tokens
+- Role-based access control (Admin, Owner, Manager, Guest)
+- Rate limiting and security features
+- User profile management
+- Password reset and email verification
+
+### 🎛️ Admin Panel
+- Comprehensive system dashboard with real-time metrics
+- User management and bulk operations
+- Property oversight and featured listing management
+- Financial reports and analytics
+- System configuration and settings
+- Booking management and oversight
+
+### 💳 Payment Processing
+- Multiple payment processor support (Stripe, PayPal)
+- Secure payment handling with webhook integration
+- Automated refund processing
+- Payment method management
+- Transaction tracking and reporting
+
+### 📊 Investment Tracking
+- Investment portfolio management
+- ROI calculations and performance tracking
+- Ownership percentage tracking for partial investments
+- Investment reports and analytics
+- Investor dashboard and communications
+
+### 🔧 Technical Features
+- Modern React with TypeScript and strict type safety
+- FastAPI backend with comprehensive API documentation
+- PostgreSQL database with optimized queries
+- Real-time data synchronization
+- Responsive design for all devices
+- Production-ready deployment configuration
 
 ## Getting Started
 
@@ -92,8 +136,10 @@ npm run dev
 ### Default Credentials
 
 For development purposes, a default admin user is created:
-- Email: admin@habibi.com
-- Password: admin
+- Email: admin@habibi.com  
+- Password: admin123!
+
+**🚨 Important**: Change these credentials immediately in production!
 
 ## Project Structure
 
@@ -137,35 +183,60 @@ pytest
 npm test
 ```
 
-## Deployment
+## 🚀 Production Deployment
 
-### Docker Deployment
-The application can be deployed using Docker Compose with a few adjustments for production:
+### Quick Deploy to Vercel
 
-1. Update the environment variables in `docker-compose.yml`:
-   - Set a secure `SECRET_KEY`
-   - Update `BACKEND_CORS_ORIGINS` to your production domains
-   - Set up proper database credentials
+1. **Prepare Environment**: Copy `.env.production` and configure your values
+2. **Set up Database**: Use Neon, Supabase, or any PostgreSQL provider
+3. **Deploy**: Run `./deployment/deploy.sh` or deploy manually
 
-2. Build and start the containers:
-```sh
+```bash
+# Automated deployment
+./deployment/deploy.sh
+
+# Manual deployment
+npm install && npm run build && vercel --prod
+```
+
+### Detailed Deployment Guide
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for comprehensive deployment instructions including:
+
+- Database setup (PostgreSQL)
+- Environment configuration
+- Payment processor setup (Stripe, PayPal)
+- Email service configuration
+- Domain configuration
+- Security best practices
+- Monitoring and maintenance
+
+### Docker Deployment (Alternative)
+
+For containerized deployment:
+
+```bash
+# Development
+docker-compose up
+
+# Production
 docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
 
-### Hostinger Cloud Deployment
+### Environment Variables
 
-This project is configured to deploy automatically to Hostinger Cloud using GitHub Actions. When you push changes to the main branch, GitHub Actions will:
+Key production environment variables:
 
-1. Build the project
-2. Deploy the built files to Hostinger via FTP
+```env
+DATABASE_URI=postgresql+asyncpg://user:pass@host:port/db
+SECRET_KEY=your-super-secure-secret-key
+STRIPE_API_KEY=sk_live_your_stripe_key
+FRONTEND_URL=https://yourdomain.com
+FIRST_SUPERUSER=admin@yourdomain.com
+FIRST_SUPERUSER_PASSWORD=secure-password
+```
 
-#### Setting up deployment secrets
-
-Add the following secrets to your GitHub repository:
-
-- `FTP_SERVER`: Your Hostinger FTP server address
-- `FTP_USERNAME`: Your Hostinger FTP username
-- `FTP_PASSWORD`: Your Hostinger FTP password
+See `.env.production` for the complete list.
 
 ## License
 

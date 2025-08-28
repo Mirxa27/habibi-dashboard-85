@@ -17,8 +17,7 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.models.booking import Booking, BookingStatus, PaymentStatus
 from app.models.financial import Transaction, TransactionType
-from app.crud.booking import get as get_booking, update as update_booking
-from app.crud.property import get as get_property
+from app import crud
 
 logger = logging.getLogger(__name__)
 

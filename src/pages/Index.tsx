@@ -105,14 +105,14 @@ const Index = () => {
         </div>
       ) : (
         <div className="fade-in">
-          <div className="flex items-center justify-between mb-6 pt-2">
-            <h1 className="text-2xl font-semibold tracking-tight">Dashboard Overview</h1>
-            <div className="flex space-x-2">
-              <Button variant="outline" size="sm" className="h-9">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pt-2">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Dashboard Overview</h1>
+            <div className="flex flex-col xs:flex-row gap-2 sm:space-x-2">
+              <Button variant="outline" size="sm" className="h-9 w-full xs:w-auto">
                 <Filter className="h-4 w-4 mr-2" />
                 Filter
               </Button>
-              <Button size="sm" className="h-9">
+              <Button size="sm" className="h-9 w-full xs:w-auto">
                 View All Properties
               </Button>
             </div>
@@ -126,24 +126,24 @@ const Index = () => {
             
             <section className="slide-up">
               <Tabs defaultValue="properties" className="w-full">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                   <h2 className="text-lg font-medium">Properties & Channels</h2>
-                  <TabsList>
-                    <TabsTrigger value="properties">Properties</TabsTrigger>
-                    <TabsTrigger value="channels">Channels</TabsTrigger>
+                  <TabsList className="w-full sm:w-auto">
+                    <TabsTrigger value="properties" className="flex-1 sm:flex-initial">Properties</TabsTrigger>
+                    <TabsTrigger value="channels" className="flex-1 sm:flex-initial">Channels</TabsTrigger>
                   </TabsList>
                 </div>
                 
                 <TabsContent value="properties" className="mt-0">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
                     {properties.map((property, index) => (
                       <div key={property.id} className="slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
                         <PropertyCard property={property} onClick={handlePropertyClick} />
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex justify-center">
-                    <Button variant="ghost" className="text-muted-foreground">
+                  <div className="mt-6 flex justify-center">
+                    <Button variant="ghost" className="text-muted-foreground w-full sm:w-auto">
                       View All Properties
                       <ChevronRight className="h-4 w-4 ml-1" />
                     </Button>
