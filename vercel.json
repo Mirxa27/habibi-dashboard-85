@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "src/**/*", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "backend/app/main.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/v1/(.*)", "dest": "/backend/app/main.py" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "env": {
+    "VITE_API_BASE_URL": "${VERCEL_URL}/api/v1",
+    "PROJECT_NAME": "Habibi Dashboard"
+  }
+}
+

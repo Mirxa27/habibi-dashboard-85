@@ -26,82 +26,20 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
 import { CurrencyConverter } from "@/components/CurrencyConverter";
+import OwnerService from "@/api/owners/ownerService";
 
-// Mock owner data
-const owners = [
-  {
-    id: "owner1",
-    name: "Abdullah Mirza",
-    email: "abdullah@example.com",
-    properties: 3,
-    monthlyRevenue: 83200,
-    totalDisbursed: 665600,
-    totalBookings: 175,
-    joinDate: "2022-03-15",
-    status: "active",
-    avatar: null
-  },
-  {
-    id: "owner2",
-    name: "Sarah Johnson",
-    email: "sarah@example.com",
-    properties: 2,
-    monthlyRevenue: 45500,
-    totalDisbursed: 364000,
-    totalBookings: 92,
-    joinDate: "2022-05-22",
-    status: "active",
-    avatar: null
-  },
-  {
-    id: "owner3",
-    name: "Mohammed Al-Farsi",
-    email: "mohammed@example.com",
-    properties: 1,
-    monthlyRevenue: 24800,
-    totalDisbursed: 198400,
-    totalBookings: 47,
-    joinDate: "2022-08-10",
-    status: "active",
-    avatar: null
-  },
-  {
-    id: "owner4",
-    name: "Fatima Zahra",
-    email: "fatima@example.com",
-    properties: 4,
-    monthlyRevenue: 96000,
-    totalDisbursed: 768000,
-    totalBookings: 201,
-    joinDate: "2022-01-05",
-    status: "active",
-    avatar: null
-  },
-  {
-    id: "owner5",
-    name: "John Smith",
-    email: "john@example.com",
-    properties: 2,
-    monthlyRevenue: 37900,
-    totalDisbursed: 303200,
-    totalBookings: 78,
-    joinDate: "2022-07-18",
-    status: "inactive",
-    avatar: null
-  },
-  {
-    id: "owner6",
-    name: "Leila Hakim",
-    email: "leila@example.com",
-    properties: 1,
-    monthlyRevenue: 18700,
-    totalDisbursed: 149600,
-    totalBookings: 39,
-    joinDate: "2022-11-22",
-    status: "pending",
-    avatar: null
-  },
-];
+type OwnerRow = {
+  id: string;
+  name: string;
+  email: string;
+  properties: number;
+  monthlyRevenue: number;
+  totalDisbursed: number;
+  totalBookings: number;
+  joinDate: string;
+  status: string;
+  avatar: string | null;
+};
 
 // Helper function to format dates
 const formatDate = (dateString: string) => {
@@ -141,15 +79,33 @@ const OwnersPage = () => {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredOwners, setFilteredOwners] = useState(owners);
+  const [owners, setOwners] = useState<OwnerRow[]>([]);
+  const [filteredOwners, setFilteredOwners] = useState<OwnerRow[]>([]);
   
   useEffect(() => {
-    // Simulate data loading
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-    
-    return () => clearTimeout(timer);
+    const load = async () => {
+      try {
+        const data = await OwnerService.getOwners();
+        // Map API owners to table rows (placeholder metrics can be computed via analytics later)
+        const rows: OwnerRow[] = data.map((o) => ({
+          id: o.id,
+          name: o.company_name || o.id.substring(0, 6),
+          email: "—",
+          properties: 0,
+          monthlyRevenue: 0,
+          totalDisbursed: 0,
+          totalBookings: 0,
+          joinDate: o.created_at,
+          status: o.is_active ? "active" : "inactive",
+          avatar: null,
+        }));
+        setOwners(rows);
+        setFilteredOwners(rows);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    load();
   }, []);
   
   useEffect(() => {

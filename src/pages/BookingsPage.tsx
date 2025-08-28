@@ -25,70 +25,18 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { CurrencyConverter } from "@/components/CurrencyConverter";
+import BookingService from "@/api/bookings/bookingService";
 
-// Mock booking data
-const bookings = [
-  {
-    id: "b1",
-    guest: "Ahmed Al-Mansour",
-    property: "Al Rajhi Villa",
-    checkIn: "2023-11-15",
-    checkOut: "2023-11-20",
-    status: "confirmed",
-    channel: "airbnb",
-    amount: 12000,
-  },
-  {
-    id: "b2",
-    guest: "Sarah Johnson",
-    property: "Downtown Apartment",
-    checkIn: "2023-11-18",
-    checkOut: "2023-11-25",
-    status: "upcoming",
-    channel: "booking",
-    amount: 9300,
-  },
-  {
-    id: "b3",
-    guest: "Mohammed Al-Farsi",
-    property: "Al Olaya Studio",
-    checkIn: "2023-11-10",
-    checkOut: "2023-11-13",
-    status: "completed",
-    channel: "direct",
-    amount: 4500,
-  },
-  {
-    id: "b4",
-    guest: "Fatima Zahra",
-    property: "King Abdullah Villa",
-    checkIn: "2023-11-22",
-    checkOut: "2023-11-30",
-    status: "pending",
-    channel: "expedia",
-    amount: 16000,
-  },
-  {
-    id: "b5",
-    guest: "John Smith",
-    property: "Al Rajhi Villa",
-    checkIn: "2023-10-28",
-    checkOut: "2023-11-05",
-    status: "completed",
-    channel: "airbnb",
-    amount: 18000,
-  },
-  {
-    id: "b6",
-    guest: "Leila Hakim",
-    property: "Downtown Apartment",
-    checkIn: "2023-11-25",
-    checkOut: "2023-12-01",
-    status: "upcoming",
-    channel: "booking",
-    amount: 8700,
-  },
-];
+type BookingRow = {
+  id: string;
+  guest: string;
+  property: string;
+  checkIn: string;
+  checkOut: string;
+  status: string;
+  channel?: string;
+  amount: number;
+};
 
 // Helper function to format dates
 const formatDate = (dateString: string) => {
@@ -137,15 +85,30 @@ const getChannelBadge = (channel: string) => {
 const BookingsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredBookings, setFilteredBookings] = useState(bookings);
+  const [bookings, setBookings] = useState<BookingRow[]>([]);
+  const [filteredBookings, setFilteredBookings] = useState<BookingRow[]>([]);
 
   useEffect(() => {
-    // Simulate data loading
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-    
-    return () => clearTimeout(timer);
+    const load = async () => {
+      try {
+        const data = await BookingService.getBookings();
+        const rows: BookingRow[] = data.map((b) => ({
+          id: b.id,
+          guest: b.guest_name,
+          property: b.property?.name || b.property_id,
+          checkIn: b.check_in_date,
+          checkOut: b.check_out_date,
+          status: b.status,
+          channel: b.channel || 'direct',
+          amount: b.total_price,
+        }));
+        setBookings(rows);
+        setFilteredBookings(rows);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    load();
   }, []);
 
   useEffect(() => {
@@ -162,7 +125,7 @@ const BookingsPage = () => {
 
   const bookingMetrics = {
     total: bookings.length,
-    upcoming: bookings.filter(b => b.status === "upcoming" || b.status === "confirmed").length,
+    upcoming: bookings.filter(b => ["upcoming","confirmed"].includes(b.status)).length,
     completed: bookings.filter(b => b.status === "completed").length,
     totalRevenue: bookings.reduce((sum, booking) => sum + booking.amount, 0),
   };
