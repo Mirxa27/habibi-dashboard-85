@@ -49,12 +49,26 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: Optional[str] = None
     EMAILS_FROM_EMAIL: Optional[EmailStr] = None
     EMAILS_FROM_NAME: Optional[str] = None
+    EMAIL_RESET_TOKEN_EXPIRE_HOURS: int = 48
     
-    FIRST_SUPERUSER: EmailStr
-    FIRST_SUPERUSER_PASSWORD: str
+    FIRST_SUPERUSER: EmailStr = "admin@habibi.com"
+    FIRST_SUPERUSER_PASSWORD: str = "admin123!"
     
     SARA_AI_API_KEY: Optional[str] = None
     SARA_AI_BASE_URL: Optional[str] = None
+    
+    # Security
+    MAX_LOGIN_ATTEMPTS: int = 5
+    LOCKOUT_DURATION_MINUTES: int = 30
+    
+    # Payment Processing
+    DEFAULT_PAYMENT_PROCESSOR: str = "stripe"
+    STRIPE_API_KEY: Optional[str] = None
+    STRIPE_WEBHOOK_SECRET: Optional[str] = None
+    PAYPAL_CLIENT_ID: Optional[str] = None
+    PAYPAL_CLIENT_SECRET: Optional[str] = None
+    PAYPAL_SANDBOX: bool = True
+    FRONTEND_URL: str = "http://localhost:5173"
 
     class Config:
         case_sensitive = True

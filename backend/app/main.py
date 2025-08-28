@@ -6,6 +6,7 @@ import time
 
 from app.api.v1.api import api_router
 from app.core.config import settings
+from app.db.init_db import init_db
 
 # Setup logging
 logging.basicConfig(
@@ -49,6 +50,14 @@ async def global_exception_handler(request: Request, exc: Exception):
         content={"detail": "Internal server error"},
     )
 
+# Startup event
+@app.on_event("startup")
+async def startup_event():
+    """Initialize database on startup."""
+    logger.info("Initializing database...")
+    await init_db()
+    logger.info("Database initialization completed")
+
 # Include API router
 app.include_router(api_router, prefix=settings.API_V1_STR)
 
@@ -59,3 +68,19 @@ async def root():
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
+
+@app.get("/info")
+async def info():
+    return {
+        "project_name": settings.PROJECT_NAME,
+        "version": "1.0.0",
+        "environment": "production",
+        "features": [
+            "User Authentication",
+            "Property Management", 
+            "Booking System",
+            "Financial Tracking",
+            "Admin Panel",
+            "Investment Management"
+        ]
+    }
