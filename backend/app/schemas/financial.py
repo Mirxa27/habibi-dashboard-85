@@ -95,3 +95,9 @@ class FinancialAnalyticsParams(BaseModel):
 class FinancialAnalyticsResponse(BaseModel):
     data: Dict[str, Any]
     metrics: Dict[str, float]
+
+
+# App configuration schema for admin settings
+class AppConfig(BaseModel):
+    key: str
+    data: Dict[str, Any]

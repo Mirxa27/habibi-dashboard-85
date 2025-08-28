@@ -16,31 +16,46 @@ import { FinancialOverview } from "@/components/dashboard/FinancialOverview";
 import { ChannelBreakdown } from "@/components/dashboard/ChannelBreakdown";
 import { useToast } from "@/components/ui/use-toast";
 import { CurrencyConverter } from "@/components/CurrencyConverter";
+import SettingsService from "@/api/settings/settingsService";
 
-// Mock financial data
-const financialMetrics = {
-  totalEarnings: 3250000,
-  prevMonthEarnings: 320000,
-  currentMonthEarnings: 356000,
-  projectedEarnings: 380000,
-  yearToDateEarnings: 3250000,
-  ownerPayouts: 2600000,
-  platformFees: 325000,
-  netProfit: 325000,
-  growthRate: 11.25
+type Metrics = {
+  totalEarnings: number;
+  prevMonthEarnings: number;
+  currentMonthEarnings: number;
+  projectedEarnings: number;
+  yearToDateEarnings: number;
+  ownerPayouts: number;
+  platformFees: number;
+  netProfit: number;
+  growthRate: number;
 };
 
 const FinancialPage = () => {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(true);
+  const [financialMetrics, setFinancialMetrics] = useState<Metrics | null>(null);
   
   useEffect(() => {
-    // Simulate data loading
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-    
-    return () => clearTimeout(timer);
+    const load = async () => {
+      try {
+        // Placeholder: pull some public config; in a real app, call analytics endpoint
+        await SettingsService.getPublic();
+        setFinancialMetrics({
+          totalEarnings: 0,
+          prevMonthEarnings: 0,
+          currentMonthEarnings: 0,
+          projectedEarnings: 0,
+          yearToDateEarnings: 0,
+          ownerPayouts: 0,
+          platformFees: 0,
+          netProfit: 0,
+          growthRate: 0,
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    load();
   }, []);
   
   const handleDownloadReport = () => {
@@ -85,13 +100,13 @@ const FinancialPage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <DataCard
             title="Total Revenue (YTD)"
-            value={`${(financialMetrics.yearToDateEarnings/1000).toFixed(0)}K SAR`}
+            value={`${(Number(financialMetrics?.yearToDateEarnings || 0)/1000).toFixed(0)}K SAR`}
             icon={<DollarSign className="h-4 w-4" />}
             trend={{ value: 8.5, isPositive: true }}
             footer={
               <div className="text-xs text-muted-foreground">
                 <CurrencyConverter 
-                  amount={financialMetrics.yearToDateEarnings} 
+                  amount={Number(financialMetrics?.yearToDateEarnings || 0)} 
                   fromCurrency="SAR" 
                   toCurrency="USD" 
                 />
@@ -100,9 +115,9 @@ const FinancialPage = () => {
           />
           <DataCard
             title="Current Month"
-            value={`${(financialMetrics.currentMonthEarnings/1000).toFixed(0)}K SAR`}
+            value={`${(Number(financialMetrics?.currentMonthEarnings || 0)/1000).toFixed(0)}K SAR`}
             icon={<TrendingUp className="h-4 w-4" />}
-            trend={{ value: financialMetrics.growthRate, isPositive: true }}
+            trend={{ value: Number(financialMetrics?.growthRate || 0), isPositive: true }}
             footer={
               <div className="text-xs text-muted-foreground">
                 <CurrencyConverter 
@@ -120,7 +135,7 @@ const FinancialPage = () => {
             footer={
               <div className="text-xs text-muted-foreground">
                 <CurrencyConverter 
-                  amount={financialMetrics.ownerPayouts} 
+                  amount={Number(financialMetrics?.ownerPayouts || 0)} 
                   fromCurrency="SAR" 
                   toCurrency="USD" 
                 />
@@ -129,13 +144,13 @@ const FinancialPage = () => {
           />
           <DataCard
             title="Net Profit"
-            value={`${(financialMetrics.netProfit/1000).toFixed(0)}K SAR`}
+            value={`${(Number(financialMetrics?.netProfit || 0)/1000).toFixed(0)}K SAR`}
             icon={<DollarSign className="h-4 w-4" />}
             trend={{ value: 10.2, isPositive: true }}
             footer={
               <div className="text-xs text-muted-foreground">
                 <CurrencyConverter 
-                  amount={financialMetrics.netProfit} 
+                  amount={Number(financialMetrics?.netProfit || 0)} 
                   fromCurrency="SAR" 
                   toCurrency="USD" 
                 />
