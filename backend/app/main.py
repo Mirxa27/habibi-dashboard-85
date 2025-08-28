@@ -1,10 +1,15 @@
 from fastapi import FastAPI, Request
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import logging
 import time
 
 from app.api.v1.api import api_router
+from app.db.session import SessionLocal
+from app import models
+from app.core.security import get_password_hash
 from app.core.config import settings
 
 # Setup logging
@@ -59,3 +64,23 @@ async def root():
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
+
+
+@app.on_event("startup")
+async def startup_event():
+    # Seed the first superuser if not exists
+    async with SessionLocal() as db:  # type: AsyncSession
+        result = await db.execute(select(models.User).filter(models.User.email == settings.FIRST_SUPERUSER))
+        user = result.scalars().first()
+        if not user:
+            superuser = models.User(
+                email=str(settings.FIRST_SUPERUSER),
+                hashed_password=get_password_hash(settings.FIRST_SUPERUSER_PASSWORD),
+                is_active=True,
+                is_superuser=True,
+                first_name="Super",
+                last_name="Admin",
+            )
+            db.add(superuser)
+            await db.commit()
+            logger.info("Created initial superuser %s", settings.FIRST_SUPERUSER)
